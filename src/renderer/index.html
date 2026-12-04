@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' file: blob: mediastream:; connect-src 'self'; font-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study With Past Me</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <nav class="rail" aria-label="Main">
+      <div class="rail-logo" title="Study With Past Me" data-icon="logo"></div>
+      <div class="rail-sep"></div>
+      <button class="rail-btn active" data-view="study" title="Study room" aria-label="Study room">
+        <span data-icon="video"></span><span class="rail-rec" hidden></span>
+      </button>
+      <button class="rail-btn" data-view="dashboard" title="Dashboard" aria-label="Dashboard">
+        <span data-icon="chart"></span>
+      </button>
+      <button class="rail-btn" data-view="recordings" title="Recordings" aria-label="Recordings">
+        <span data-icon="film"></span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" data-view="settings" title="Settings" aria-label="Settings">
+        <span data-icon="sliders"></span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- ============================== STUDY ROOM ============================== -->
+      <section id="view-study" class="view active" aria-label="Study room">
+        <header class="call-header">
+          <div class="call-title">
+            <span class="status-dot" id="call-dot"></span>
+            <div class="call-title-text">
+              <div id="call-name">Study room</div>
+              <div class="muted small" id="call-sub">Getting your camera ready…</div>
+            </div>
+          </div>
+          <div class="call-timer" id="call-timer" hidden>0:00:00</div>
+          <div class="call-today" id="call-today">
+            <div class="small muted">Today</div>
+            <div><strong id="today-total">0m</strong> <span class="muted" id="today-goal"></span></div>
+            <div class="meter thin"><div class="meter-fill" id="today-meter"></div></div>
+          </div>
+        </header>
+
+        <div class="grid-wrap" id="grid-wrap">
+          <div class="grid" id="grid"></div>
+          <div class="break-banner" id="break-banner" hidden>
+            <span data-icon="coffee"></span>
+            <div>
+              <div class="break-title">On a break</div>
+              <div class="muted small">Everyone is paused · <span id="break-timer">0:00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="call-controls">
+          <div class="lobby-controls" id="lobby-controls">
+            <input id="subject-input" class="input" type="text" maxlength="80" list="subject-list"
+                   placeholder="What are you studying? (optional)" autocomplete="off">
+            <datalist id="subject-list"></datalist>
+            <select id="goal-select" class="input" title="Session goal">
+              <option value="0">Open-ended</option>
+              <option value="25">25 min goal</option>
+              <option value="45">45 min goal</option>
+              <option value="60">1 hour goal</option>
+              <option value="90">1.5 hour goal</option>
+              <option value="120">2 hour goal</option>
+              <option value="180">3 hour goal</option>
+              <option value="custom">Custom…</option>
+            </select>
+            <button class="btn btn-go" id="start-btn" disabled><span data-icon="play"></span>Start studying</button>
+          </div>
+          <div class="session-controls" id="session-controls" hidden>
+            <button class="round-btn" id="break-btn" title="Take a break"><span data-icon="coffee"></span></button>
+            <button class="round-btn danger wide" id="end-btn" title="End session"><span data-icon="stop"></span>End session</button>
+            <button class="round-btn" id="pin-btn" title="Keep window on top"><span data-icon="pin"></span></button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ============================== DASHBOARD ============================== -->
+      <section id="view-dashboard" class="view" aria-label="Dashboard">
+        <div class="page" id="dashboard"></div>
+      </section>
+
+      <!-- ============================== RECORDINGS ============================== -->
+      <section id="view-recordings" class="view" aria-label="Recordings">
+        <div class="page" id="recordings"></div>
+      </section>
+
+      <!-- ============================== SETTINGS ============================== -->
+      <section id="view-settings" class="view" aria-label="Settings">
+        <div class="page narrow" id="settings"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <dialog class="modal" id="modal"></dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

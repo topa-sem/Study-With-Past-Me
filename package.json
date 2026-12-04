@@ -1,0 +1,90 @@
+{
+  "name": "study-with-past-me",
+  "productName": "Study With Past Me",
+  "version": "1.0.0",
+  "description": "Study on camera with the recorded versions of yourself from previous days, like a video call with your past selves.",
+  "main": "src/main/main.js",
+  "homepage": "https://example.com/study-with-past-me",
+  "author": {
+    "name": "Study With Past Me",
+    "email": "you@example.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/make-icon.js",
+    "screenshots": "electron scripts/demo/make-demo.js && electron scripts/demo/screenshots.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "dist:arch": "electron-builder --linux pacman",
+    "dist:appimage": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.studywithpastme",
+    "productName": "Study With Past Me",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "pacman"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "executableName": "study-with-past-me",
+      "synopsis": "Study with your past selves on camera",
+      "artifactName": "${name}-${version}-${arch}.${ext}"
+    },
+    "pacman": {
+      "depends": [
+        "gtk3",
+        "nss",
+        "alsa-lib",
+        "libcups",
+        "mesa",
+        "libdrm",
+        "libxkbcommon",
+        "libxss",
+        "xdg-utils"
+      ]
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnss3",
+        "libasound2 | libasound2t64",
+        "libgbm1",
+        "libxss1",
+        "xdg-utils"
+      ]
+    }
+  }
+}
